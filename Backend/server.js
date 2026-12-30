@@ -50,8 +50,8 @@ app.get("/", (req, res) => {
   res.send("Smart Rover Backend Server चल रहा है! 🚀");
 });
 
-// === 6. सर्वर को पोर्ट 5000 पर चालू करना ===
-const PORT = 5000;
-server.listen(PORT, () => {
-  console.log(`🚀 सर्वर पोर्ट ${PORT} पर चालू हो गया है: http://localhost:${PORT}`);
+// === 6. सर्वर को Render के पोर्ट या 5000 पर चालू करना ===
+const PORT = process.env.PORT || 5000;
+server.listen(PORT, "0.0.0.0", () => {
+  console.log(`🚀 सर्वर पोर्ट ${PORT} पर चालू हो गया है`);
 });
