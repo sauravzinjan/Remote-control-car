@@ -3,7 +3,7 @@ import { io } from "socket.io-client"; // Backend से जुड़ने क�
 import "./App.css"; // आपकी डार्क HUD स्टाइलिंग फाइल
 
 // === 1. Backend सर्वर (पोर्ट 5000) से कनेक्शन बनाना ===
-const socket = io("http://localhost:5000");
+const socket = io("https://remote-control-car.onrender.com");
 
 function App() {
   // === 2. स्टेट वेरिएबल्स (State Management) ===
