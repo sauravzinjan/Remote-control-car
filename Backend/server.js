@@ -1,4 +1,3 @@
-
 // === 1. जरूरी पैकेजेस को इम्पोर्ट करना ===
 const express = require("express"); // वेब सर्वर बनाने के लिए
 const http = require("http"); // Node.js का इन-बिल्ट HTTP सर्वर (Socket.io के लिए जरूरी)
@@ -14,7 +13,7 @@ const server = http.createServer(app); // Express ऐप को HTTP सर्�
 // === 3. Socket.io सर्वर को कॉन्फ़िगर करना ===
 const io = new Server(server, {
   cors: {
-    origin: "*", // डेवलपमेंट के दौरान किसी भी पोर्ट (जैसे Vite 5173) से कनेक्शन की अनुमति दें
+    origin: "*", // किसी भी वेबसाइट या डिवाइस से कनेक्शन की अनुमति दें
     methods: ["GET", "POST"],
   },
 });
@@ -39,18 +38,18 @@ io.on("connection", (socket) => {
     socket.broadcast.emit("update_speed", speedValue);
   });
 
-  // C. जब कोई डिवाइस डिस्कनेक्ट हो (बंद हो या इंटरनेट जाए)
+  // C. जब कोई डिवाइस डिस्कनेक्ट हो
   socket.on("disconnect", () => {
     console.log(`❌ डिवाइस डिस्कनेक्ट हो गया: ${socket.id}`);
   });
 });
 
-// === 5. टेस्टिंग के लिए एक साधारण ब्राउज़र रूट ===
+// === 5. ब्राउज़र पर सर्वर चेक करने के लिए रूट ===
 app.get("/", (req, res) => {
   res.send("Smart Rover Backend Server चल रहा है! 🚀");
 });
 
-// === 6. सर्वर को Render के पोर्ट या 5000 पर चालू करना ===
+// === 6. Render के पोर्ट या 5000 पर सर्वर चालू करना ===
 const PORT = process.env.PORT || 5000;
 server.listen(PORT, "0.0.0.0", () => {
   console.log(`🚀 सर्वर पोर्ट ${PORT} पर चालू हो गया है`);
