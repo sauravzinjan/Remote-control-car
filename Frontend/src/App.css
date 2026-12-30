@@ -1,0 +1,331 @@
+/* === 1. पूरे पेज को 100% बीचो-बीच (Center) और डार्क रखने की सेटिंग === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  user-select: none;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100vh;
+  background: radial-gradient(circle at center, #0d1b2a 0%, #050a10 100%);
+  color: #e0fbfc;
+  overflow-x: hidden; /* दाएं-बाएं फालतू स्क्रॉल रोकने के लिए */
+}
+
+/* React के मुख्य कंटेनर को स्क्रीन के ठीक बीच में लाने के लिए */
+#root {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+/* === 2. मुख्य डैशबोर्ड बॉक्स (PC, Laptop, Tab, Phone के अनुसार खुद ढलने वाला) === */
+.hud-container {
+  width: 100%;
+  max-width: 1120px; /* बड़े PC/Laptop पर अधिकतम चौड़ाई */
+  margin: 0 auto; /* हर हाल में बीचो-बीच रखने के लिए */
+  background: rgba(13, 27, 42, 0.88);
+  border: 2px solid #00f5d4;
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 0 35px rgba(0, 245, 212, 0.25), inset 0 0 20px rgba(0, 245, 212, 0.1);
+}
+
+/* === 3. ऊपर का स्टेटस बार (Header) === */
+.hud-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-bottom: 1px solid rgba(0, 245, 212, 0.3);
+  padding-bottom: 14px;
+  margin-bottom: 22px;
+}
+
+.hud-title {
+  font-size: 1.4rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #00f5d4;
+  text-shadow: 0 0 12px rgba(0, 245, 212, 0.7);
+}
+
+.connection-badge {
+  background: rgba(0, 245, 212, 0.12);
+  border: 1px solid #00f5d4;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+/* === 4. मुख्य डैशबोर्ड ग्रिड (PC और Laptop के लिए 3-कॉलम लेआउट) === */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.8fr 0.95fr;
+  gap: 22px;
+  align-items: center;
+}
+
+/* === 5. बायां हिस्सा: स्पीड मीटर === */
+.telemetry-panel {
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(0, 245, 212, 0.35);
+  border-radius: 18px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: inset 0 0 15px rgba(0, 187, 249, 0.15);
+}
+
+.speed-circle {
+  width: 125px;
+  height: 125px;
+  border-radius: 50%;
+  border: 4px solid #00bbf9;
+  box-shadow: 0 0 20px rgba(0, 187, 249, 0.6), inset 0 0 15px rgba(0, 187, 249, 0.3);
+  margin: 0 auto 15px auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.speed-value {
+  font-size: 2.2rem;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.speed-unit {
+  font-size: 0.72rem;
+  color: #00bbf9;
+  letter-spacing: 1.5px;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: #00f5d4;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+/* === 6. बीच का हिस्सा: लाइव फ्रंट कैमरा स्क्रीन === */
+.camera-panel {
+  width: 100%;
+  background: #02050a;
+  border: 2px solid #00bbf9;
+  border-radius: 18px;
+  overflow: hidden;
+  position: relative;
+  aspect-ratio: 16 / 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 25px rgba(0, 187, 249, 0.4);
+}
+
+.cam-placeholder {
+  text-align: center;
+  color: #00bbf9;
+  padding: 20px;
+}
+
+.hud-overlay-lines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: 
+    linear-gradient(to right, #00f5d4 2px, transparent 2px) 15px 15px / 25px 25px no-repeat,
+    linear-gradient(to bottom, #00f5d4 2px, transparent 2px) 15px 15px / 25px 25px no-repeat,
+    linear-gradient(to left, #00f5d4 2px, transparent 2px) calc(100% - 15px) 15px / 25px 25px no-repeat,
+    linear-gradient(to bottom, #00f5d4 2px, transparent 2px) calc(100% - 15px) 15px / 25px 25px no-repeat;
+}
+
+.cam-top-tag {
+  position: absolute;
+  top: 14px;
+  left: 25px;
+  background: rgba(255, 0, 85, 0.9);
+  color: white;
+  font-size: 0.72rem;
+  font-weight: bold;
+  padding: 4px 10px;
+  border-radius: 6px;
+  letter-spacing: 1px;
+}
+
+.cam-bottom-bar {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.95));
+  padding: 12px 18px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: #fee440;
+  font-weight: bold;
+}
+
+/* === 7. दायां हिस्सा: ड्राइविंग कंट्रोल बटन्स === */
+.controls-panel {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  justify-items: center;
+  align-items: center;
+  max-width: 240px;
+  margin: 0 auto; /* बटन्स को हमेशा बीच में रखने के लिए */
+}
+
+.ctrl-btn {
+  width: 68px;
+  height: 68px;
+  border-radius: 16px;
+  border: 1.5px solid #00bbf9;
+  background: rgba(0, 187, 249, 0.15);
+  color: #ffffff;
+  font-size: 1.4rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  box-shadow: 0 0 12px rgba(0, 187, 249, 0.25);
+}
+
+.ctrl-btn:hover, .ctrl-btn:active {
+  background: #00bbf9;
+  color: #050a10;
+  box-shadow: 0 0 22px #00bbf9;
+  transform: scale(0.95);
+}
+
+.btn-stop {
+  border-color: #ff0055;
+  background: rgba(255, 0, 85, 0.22);
+  color: #ff4d88;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+.btn-stop:hover, .btn-stop:active {
+  background: #ff0055;
+  color: #ffffff;
+  box-shadow: 0 0 22px #ff0055;
+}
+
+/* === 8. नीचे के एक्स्ट्रा फीचर बटन्स === */
+.bottom-bar {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(0, 245, 212, 0.3);
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.mode-btn {
+  background: rgba(0, 245, 212, 0.08);
+  border: 1px solid #00f5d4;
+  color: #00f5d4;
+  padding: 10px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.mode-btn.active {
+  background: #00f5d4;
+  color: #050a10;
+  box-shadow: 0 0 18px #00f5d4;
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN (Tablet और Mobile Phone के लिए खास सेटिंग)
+   ========================================================= */
+
+/* 1. Tablet (iPad / टैबलेट स्क्रीन: 600px से 950px तक) */
+@media (max-width: 950px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr 1fr; /* ऊपर कैमरा पूरा चौड़ा, नीचे स्पीड और बटन्स आमने-सामने */
+  }
+
+  .camera-panel {
+    grid-column: 1 / -1; /* कैमरा सबसे ऊपर पूरी चौड़ाई में दिखेगा */
+    order: -1;
+  }
+}
+
+/* 2. Mobile Phone (स्मार्टफोन स्क्रीन: 600px से छोटी स्क्रीन) */
+@media (max-width: 600px) {
+  #root {
+    padding: 8px;
+  }
+
+  .hud-container {
+    padding: 15px;
+    border-radius: 18px;
+  }
+
+  .hud-title {
+    font-size: 1.05rem;
+    letter-spacing: 1px;
+  }
+
+  .connection-badge {
+    font-size: 0.72rem;
+    padding: 4px 10px;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr; /* फोन पर सबसे ऊपर कैमरा, फिर बटन्स, फिर स्पीड */
+    gap: 16px;
+  }
+
+  .camera-panel {
+    order: 1;
+    aspect-ratio: 16 / 11;
+  }
+
+  .controls-panel {
+    order: 2; /* फोन पर अंगूठे से चलाने के लिए बटन्स कैमरे के ठीक नीचे */
+    max-width: 260px;
+    gap: 14px;
+  }
+
+  .ctrl-btn {
+    width: 74px; /* मोबाइल पर उंगली से दबाने के लिए थोड़े बड़े बटन */
+    height: 74px;
+    font-size: 1.5rem;
+  }
+
+  .telemetry-panel {
+    order: 3;
+    padding: 14px;
+  }
+
+  .speed-circle {
+    width: 95px;
+    height: 95px;
+  }
+
+  .speed-value {
+    font-size: 1.7rem;
+  }
+
+  .mode-btn {
+    flex: 1 1 45%; /* मोबाइल पर नीचे के बटन 2-2 की लाइन में साफ दिखेंगे */
+    text-align: center;
+    padding: 10px 8px;
+    font-size: 0.78rem;
+  }
+}
