@@ -1,0 +1,8 @@
+{
+  "name": "smart-rover-root",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "cd Backend && npm install",
+    "start": "node Backend/server.js"
+  }
+}
